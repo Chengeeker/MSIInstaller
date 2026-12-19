@@ -370,8 +370,8 @@ namespace Chengeeker.AppInfo
                 var beta = ChannelButton("预发行版", preview);
                 box.Controls.Add(stable, 0, 3);
                 box.Controls.Add(beta, 1, 3);
-                var error = VersionCell("无法打开浏览器", true);
-                error.Visible = false;
+                var browserError = VersionCell("无法打开浏览器", true);
+                browserError.Visible = false;
                 var close = ActionButton("关闭", form.Close);
                 Candidate candidate = null;
                 CancellationTokenSource active = null;
@@ -379,23 +379,23 @@ namespace Chengeeker.AppInfo
                 var check = ActionButton("检查更新", async () => await refresh());
                 var visit = ActionButton("下载更新", () => {
                     if (candidate == null) return;
-                    try { open(candidate.Link(app)); error.Visible = false; }
-                    catch (System.ComponentModel.Win32Exception) { error.Visible = true; }
+                    try { open(candidate.Link(app)); browserError.Visible = false; }
+                    catch (System.ComponentModel.Win32Exception) { browserError.Visible = true; }
                 });
                 StyleAction(visit, true, false);
                 visit.Margin = new Padding(0, 14, 0, 0);
                 visit.Visible = false;
                 box.Controls.Add(visit, 0, 4);
                 box.SetColumnSpan(visit, 2);
-                box.Controls.Add(error, 0, 5);
-                box.SetColumnSpan(error, 2);
+                box.Controls.Add(browserError, 0, 5);
+                box.SetColumnSpan(browserError, 2);
                 box.Controls.Add(close, 0, 6);
                 box.Controls.Add(check, 1, 6);
                 form.CancelButton = close;
                 Action<bool> offer = newer => {
                     resultKey.Text = newer ? "最新版本" : "检查结果";
                     visit.Visible = newer;
-                    error.Visible = false;
+                    browserError.Visible = false;
                     StyleAction(close, false, newer);
                     StyleAction(check, true, newer);
                     int gap = newer ? 5 : 14;
