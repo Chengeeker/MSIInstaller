@@ -102,12 +102,13 @@ static class InfoTests
                             break;
                         case 2: Find<Button>(home, "开放源代码许可").PerformClick(); break;
                         case 3:
-                            Require(All(form).OfType<RichTextBox>().Single().Text.Length > 500, "license");
+                            Require(All(form).OfType<TextBox>().Single().Text.Length == app.Read("Notices").Length, "license");
+                            Capture(form, capture + "-licenses");
                             form.Close();
                             break;
                         case 4: Find<Button>(home, "隐私政策").PerformClick(); break;
                         case 5:
-                            Require(All(form).OfType<RichTextBox>().Single().Text.Contains("Chengeeker") && queries == 1, "offline privacy");
+                            Require(All(form).OfType<TextBox>().Single().Text.Contains("infinitycm@foxmail.com") && queries == 1, "offline privacy");
                             Capture(form, capture + "-privacy");
                             form.Close();
                             break;

@@ -189,9 +189,9 @@ namespace Chengeeker.AppInfo
             ForeColor = SystemColors.WindowText;
             AutoScaleMode = AutoScaleMode.Dpi;
             StartPosition = FormStartPosition.CenterScreen;
-            MinimumSize = new Size(360, 380);
-            ClientSize = new Size(474, installer == null ? 365 : 424);
-            page = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(22, 17, 22, 18), ColumnCount = 1 };
+            MinimumSize = new Size(360, 350);
+            ClientSize = new Size(474, installer == null ? 310 : 357);
+            page = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(22, 17, 22, 18), ColumnCount = 1, AutoScroll = true };
             page.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             Controls.Add(page);
             Home();
@@ -243,7 +243,7 @@ namespace Chengeeker.AppInfo
                 main.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
                 main.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 main.Controls.Add(new Label { Text = app.Name + (privacy ? " 隐私政策" : " · " + app.License), Font = heading, AutoSize = true, Padding = new Padding(0, 0, 0, 12) });
-                var body = new RichTextBox { ReadOnly = true, BorderStyle = BorderStyle.None, DetectUrls = false, BackColor = BackColor, ForeColor = ForeColor, Dock = DockStyle.Fill, Font = Font, WordWrap = true, ScrollBars = RichTextBoxScrollBars.Vertical };
+                var body = new TextBox { ReadOnly = true, Multiline = true, MaxLength = 0, BorderStyle = BorderStyle.None, BackColor = BackColor, ForeColor = ForeColor, Dock = DockStyle.Fill, Font = Font, WordWrap = true, ScrollBars = ScrollBars.Vertical };
                 body.Text = app.Read(privacy ? "Privacy" : "Notices");
                 main.Controls.Add(body);
                 var close = ActionButton("关闭", form.Close);
@@ -257,7 +257,7 @@ namespace Chengeeker.AppInfo
 
         private void Updates()
         {
-            using (var form = Dialog("检查更新", 425, 270))
+            using (var form = Dialog("检查更新", 425, 238))
             using (var cancel = new CancellationTokenSource())
             {
                 var box = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(22, 16, 12, 12), FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
