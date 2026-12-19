@@ -251,6 +251,7 @@ namespace Chengeeker.AppInfo
                 form.CancelButton = close;
                 main.Controls.Add(close);
                 form.Controls.Add(main);
+                form.Shown += (sender, args) => { body.Select(0, 0); body.ScrollToCaret(); };
                 form.ShowDialog(this);
             }
         }

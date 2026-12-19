@@ -109,6 +109,7 @@ static class InfoTests
                         case 4: Find<Button>(home, "隐私政策").PerformClick(); break;
                         case 5:
                             Require(All(form).OfType<TextBox>().Single().Text.Contains("infinitycm@foxmail.com") && queries == 1, "offline privacy");
+                            Require(All(form).OfType<TextBox>().Single().SelectionLength == 0, "Unexpected selection");
                             Capture(form, capture + "-privacy");
                             form.Close();
                             break;
