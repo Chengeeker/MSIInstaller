@@ -8,11 +8,11 @@ using System.Windows.Forms;
 using Chengeeker.AppInfo;
 
 [assembly: System.Reflection.AssemblyTitle("MSIInstaller")]
-[assembly: System.Reflection.AssemblyVersion("1.0.2.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.3.0")]
 
 internal static class Program
 {
-    internal static readonly Product Current = new Product("MSIInstaller", "1.0.2", "MSIInstaller", "", "MSIInstaller", "MIT");
+    internal static readonly Product Current = new Product("MSIInstaller", "1.0.3", "MSIInstaller", "", "MSIInstaller", "MIT");
 
     internal static bool IsPackage(string path)
     {
