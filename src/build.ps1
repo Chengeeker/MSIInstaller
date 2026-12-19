@@ -16,9 +16,9 @@ $options = @(
     "/resource:$license,Notices", "/resource:$PSScriptRoot\$privacy.txt,Privacy",
     "$PSScriptRoot\AppInfo.cs", "$PSScriptRoot\$program.cs"
 )
-& $csc @options /target:winexe "/out:$output\$name.exe"
+& $csc /target:winexe "/out:$output\$name.exe" @options
 if ($LASTEXITCODE) { throw 'Application build failed' }
-& $csc @options /target:exe /main:InfoTests "/out:$output\InfoTests.exe" "$PSScriptRoot\InfoTests.cs"
+& $csc /target:exe /main:InfoTests "/out:$output\InfoTests.exe" @options "$PSScriptRoot\InfoTests.cs"
 if ($LASTEXITCODE) { throw 'Test build failed' }
 Push-Location $output
 try {
