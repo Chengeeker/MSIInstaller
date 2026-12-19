@@ -1,0 +1,31 @@
+name: Windows application
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build portable executable and test application information offline
+        shell: pwsh
+        run: ./src/build.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-info-previews
+          path: build/*.png
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MSIInstaller-Windows
+          path: |
+            build/MSIInstaller.exe
+            build/SHA256SUMS.txt
+          if-no-files-found: error

@@ -1,8 +1,15 @@
 # MSIInstaller
 
-适用于部分无法直接双击运行 `.msi` 安装包的 Windows 电脑，通过封装 Windows 官方 `msiexec` 实现正常安装流程。
+适用于部分无法直接双击运行 `.msi` 安装包的 Windows 电脑，通过封装 Windows 官方 `msiexec` 实现正常安装流程。
+
 
 ---
+
+## 应用信息
+
+直接打开新版 MSIInstaller.exe 可以选择安装文件，也可以使用「检查更新」「关于应用」「开放源代码许可」「隐私政策」。传入 MSI 文件时沿用 Windows Installer 安装流程。检查更新仅在点按后查询本仓库的 GitHub Releases，支持正式版和预发行版。文档随程序一同提供。
+
+Windows 工作流从 src 目录构建便携程序，使用模拟发行记录检查界面和版本选择。旧安装版的文件关联配置由原安装程序维护。
 
 ## ✨ 功能特点
 
@@ -58,3 +65,4 @@
 
 ```text
 msiexec /i "yourfile.msi"
+```
